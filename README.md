@@ -3,6 +3,9 @@
 App pessoal de nutrição, musculação, corrida e evolução corporal, em português, para iPhone.
 Funciona **offline**, **sem conta**, **sem servidor** e com **custo operacional zero**.
 
+**Abrir o app:** https://pedrocasemiroo.github.io/FORGE/ — no iPhone, abra no Safari e toque em
+Compartilhar → Adicionar à Tela de Início.
+
 > O FORGE não substitui nutricionista, educador físico ou médico. Ele nunca sugere, calcula
 > ou altera doses de medicamentos. Dor no peito, desmaio, palpitações ou falta de ar anormal:
 > pare e procure atendimento (SAMU 192).
