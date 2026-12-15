@@ -1,0 +1,40 @@
+{
+  "name": "forge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FORGE — Personal Performance (PWA local-first, offline, custo zero)",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "data": "node scripts/build-taco.mjs",
+    "dev": "vite",
+    "build": "npm run data && tsc --noEmit && vite build && node scripts/postbuild.mjs",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test --trace off",
+    "check": "npm run typecheck && npm test && npm run build && npm run test:e2e",
+    "audit:deps": "npm audit --omit=dev --audit-level=high",
+    "icons": "node scripts/icons.mjs",
+    "maintenance": "node scripts/maintenance.mjs"
+  },
+  "dependencies": {
+    "preact": "^10.29.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^22.20.8",
+    "fake-indexeddb": "^6.2.9",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
+  }
+}

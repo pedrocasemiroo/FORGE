@@ -1,0 +1,39 @@
+# Agente de manutenção (gratuito): roda toda segunda-feira, verifica dependências,
+# vulnerabilidades, integridade da base nutricional e testes, e publica um RELATÓRIO
+# em uma issue. Nunca faz merge, push na main ou publicação: mudanças de dependências
+# chegam como PRs separados do Dependabot e exigem revisão humana.
+name: Manutenção semanal
+
+on:
+  schedule:
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Gerar relatório
+        run: node scripts/maintenance.mjs > maintenance-report.md
+      - name: Publicar relatório em issue (atualiza a existente)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Manutenção semanal do FORGE"
+          num=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file maintenance-report.md
+          else
+            gh issue create --title "$title" --body-file maintenance-report.md
+          fi
