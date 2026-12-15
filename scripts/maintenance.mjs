@@ -24,7 +24,7 @@ lines.push(`### Base nutricional (TACO/IBGE)`, bad.length ? `❌ Checksum diverg
 
 // 2. Testes
 const types = run('npx tsc --noEmit');
-const tests = run('npx vitest run --reporter=dot');
+const tests = run('npm run data --silent && npx vitest run --reporter=dot');
 const summary = tests.out.split('\n').filter((l) => /Tests|Test Files/.test(l)).join(' · ');
 lines.push('### Qualidade', `- Tipos: ${types.ok ? '✅' : '❌'}`, `- Testes: ${tests.ok ? '✅' : '❌'} ${summary.trim()}`, '');
 

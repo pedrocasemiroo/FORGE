@@ -204,11 +204,11 @@ function DoseList({ doses }: { doses: (DoseStatus & { sup?: boolean })[] }) {
               <div class="meta">{x.time === '—' ? 'sem horário fixo' : x.time} · <span class={x.taken ? 'lime' : x.skipped ? 'orange' : ''}>{label}</span></div>
             </div>
             {x.taken || x.skipped ? (
-              <Button small variant="ghost" onClick={undo}>Desfazer</Button>
+              <Button small variant="ghost" aria-label={`Desfazer registro de ${x.name}`} onClick={undo}>Desfazer</Button>
             ) : (
               <div class="row" style={{ gap: '0.4rem' }}>
                 <Button small variant="primary" icon="check" aria-label={`Marcar ${x.name} como tomado`} onClick={() => mark('tomado')}>Tomei</Button>
-                <Button small variant="ghost" onClick={() => mark('pulado')}>Pular</Button>
+                <Button small variant="ghost" aria-label={`Pular ${x.name}`} onClick={() => mark('pulado')}>Pular</Button>
               </div>
             )}
           </div>

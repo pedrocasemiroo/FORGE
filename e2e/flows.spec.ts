@@ -17,6 +17,15 @@ async function onboard(page: Page) {
   await expect(page.getByRole('navigation', { name: 'Navegação principal' })).toBeVisible();
 }
 
+/**
+ * Data e hora fixas (terça, 10:00 em São Paulo): a tela Hoje muda conforme o horário
+ * (lembretes, refeição, treino do dia). Sem isso o resultado dependeria da hora do CI.
+ * O relógio segue andando normalmente a partir desse instante.
+ */
+test.beforeEach(async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-12-15T10:00:00-03:00') });
+});
+
 const go = (page: Page, path: string) => page.evaluate((h) => { location.hash = `#/${h}`; }, path);
 
 test('onboarding e painel de hoje com dados do perfil', async ({ page }) => {
@@ -24,8 +33,8 @@ test('onboarding e painel de hoje com dados do perfil', async ({ page }) => {
   await onboard(page);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Pedro');
   await expect(page.getByText('kcal restantes')).toBeVisible();
-  await expect(page.getByText('Concerta')).toBeVisible();
-  await expect(page.getByText('Mirtazapina')).toBeVisible();
+  await expect(page.getByText('Concerta', { exact: true })).toBeVisible();
+  await expect(page.getByText('Mirtazapina', { exact: true })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -53,8 +62,9 @@ test('água rápida, desfazer e medicamento marcado', async ({ page }) => {
   await expect(page.getByText('300 / 1.500 ml')).toBeVisible();
   await page.getByRole('button', { name: 'Marcar Concerta como tomado' }).click();
   await expect(page.getByText('Tomado').first()).toBeVisible();
-  await page.getByRole('button', { name: 'Desfazer' }).first().click();
+  await page.getByRole('button', { name: 'Desfazer registro de Concerta' }).click();
   await expect(page.getByRole('button', { name: 'Marcar Concerta como tomado' })).toBeVisible();
+  await expect(page.getByText('300 / 1.500 ml')).toBeVisible();
 });
 
 test('assistente registra água por texto', async ({ page }) => {
